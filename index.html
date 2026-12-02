@@ -2085,13 +2085,12 @@ const MPCoverflow = (() => {
         const far = Math.min(Math.max(ad - 1, 0), 1);
         const turn = -Math.sign(d) * (near * 30 + far * 10);
         const scale = 1.05 - 0.19 * near - 0.05 * far;
-        const fade = Math.max(0, Math.min(1, (3 - ad) / 0.6));
-        const opacity = (1 - 0.2 * near - 0.35 * far) * fade;
+        // Far cards stay faintly visible instead of disappearing, so every card can be reached by scrolling.
+        const opacity = Math.max(0.35, 1 - 0.2 * near - 0.35 * far);
         el.style.setProperty('--ry', `${turn.toFixed(2)}deg`);
         el.style.setProperty('--sc', scale.toFixed(3));
         el.style.setProperty('--op', opacity.toFixed(3));
         el.style.zIndex = String(100 - Math.round(ad * 10));
-        el.style.pointerEvents = ad < 2.6 ? '' : 'none';
         if (ad < bestDistance) { bestDistance = ad; best = i; }
       });
       if (best !== focus) {
