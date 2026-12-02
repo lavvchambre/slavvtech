@@ -1308,6 +1308,84 @@
   #music .music-bar-button { transition: none; }
   #music .music-layout.is-playing .music-wave i { animation: none; }
 }
+
+/* ===== PICTURES & SOCIAL MEDIA: same cover-flow look as the music playlist =====
+   Scrolling and drag come from the existing scripts. The engine only sets --ry, --sc and --op
+   on each card from its distance to the centre, so the existing reveal animations keep working. */
+#memori .memory-grid.mp-cf {
+  --cf-w: min(260px, 58vw);
+  position: relative;
+  height: calc(var(--cf-w) * 1.1 + 80px);
+  gap: 0;
+  padding: 26px 0 30px;
+  align-items: center;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+#sosial .social-grid.mp-cf {
+  --cf-w: min(210px, 52vw);
+  position: relative;
+  height: calc(var(--cf-w) * 1.15 + 80px);
+  gap: 0;
+  padding: 26px 0 30px;
+  align-items: center;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+#memori .memory-grid.mp-cf::before,
+#memori .memory-grid.mp-cf::after,
+#sosial .social-grid.mp-cf::before,
+#sosial .social-grid.mp-cf::after {
+  content: '';
+  flex: 0 0 calc(50% - var(--cf-w) * .3);
+  width: calc(50% - var(--cf-w) * .3);
+}
+#memori .memory-grid.mp-cf.is-dragging,
+#sosial .social-grid.mp-cf.is-dragging { scroll-snap-type: none; scroll-behavior: auto; }
+
+#memori .memory-grid.mp-cf .memory-item {
+  flex: 0 0 var(--cf-w);
+  width: var(--cf-w);
+  margin: 0 calc(var(--cf-w) * -.2);
+  aspect-ratio: 1 / 1;
+  scroll-snap-align: center;
+  transform: rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) !important;
+  opacity: var(--op, 1) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .34);
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+#memori .memory-grid.mp-cf .memory-item.is-focus {
+  border-color: var(--primary);
+  box-shadow: var(--glow), 0 26px 56px rgba(0, 0, 0, .45);
+}
+#memori .memory-grid.mp-cf .memory-item.is-focus .memory-overlay { opacity: 1; }
+
+#sosial .social-grid.mp-cf .social-card {
+  flex: 0 0 var(--cf-w);
+  width: var(--cf-w);
+  min-width: 0;
+  aspect-ratio: 1 / 1.05;
+  margin: 0 calc(var(--cf-w) * -.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  scroll-snap-align: center;
+  transform: rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) !important;
+  opacity: var(--op, 1) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+#sosial .social-grid.mp-cf .social-card i {
+  font-size: calc(var(--cf-w) * .2);
+  margin-bottom: .7rem;
+}
+#sosial .social-grid.mp-cf .social-card span { font-size: .95rem; }
+#sosial .social-grid.mp-cf .social-card.is-focus {
+  border-color: var(--primary);
+  box-shadow: var(--glow), 0 26px 56px rgba(0, 0, 0, .4);
+}
 </style>
 \n</head>
 <body>
@@ -1967,87 +2045,9 @@ if (canHover && !reduceMotion) {
 </script>
 
 
-<style id="mp-coverflow-style">
-/* ===== PICTURES & SOCIAL MEDIA: same cover-flow look as the music playlist =====
-   Scrolling and drag come from the existing scripts. The engine only sets --ry, --sc and --op
-   on each card from its distance to the centre, so the existing reveal animations keep working. */
-#memori .memory-grid.mp-cf {
-  --cf-w: min(260px, 58vw);
-  position: relative;
-  height: calc(var(--cf-w) * 1.1 + 80px);
-  gap: 0;
-  padding: 26px 0 30px;
-  align-items: center;
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
-}
-#sosial .social-grid.mp-cf {
-  --cf-w: min(210px, 52vw);
-  position: relative;
-  height: calc(var(--cf-w) * 1.15 + 80px);
-  gap: 0;
-  padding: 26px 0 30px;
-  align-items: center;
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
-}
-#memori .memory-grid.mp-cf::before,
-#memori .memory-grid.mp-cf::after,
-#sosial .social-grid.mp-cf::before,
-#sosial .social-grid.mp-cf::after {
-  content: '';
-  flex: 0 0 calc(50% - var(--cf-w) * .3);
-  width: calc(50% - var(--cf-w) * .3);
-}
-#memori .memory-grid.mp-cf.is-dragging,
-#sosial .social-grid.mp-cf.is-dragging { scroll-snap-type: none; scroll-behavior: auto; }
-
-#memori .memory-grid.mp-cf .memory-item {
-  flex: 0 0 var(--cf-w);
-  width: var(--cf-w);
-  margin: 0 calc(var(--cf-w) * -.2);
-  aspect-ratio: 1 / 1;
-  scroll-snap-align: center;
-  transform: rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) !important;
-  opacity: var(--op, 1) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .34);
-  transition: border-color .4s ease, box-shadow .4s ease;
-}
-#memori .memory-grid.mp-cf .memory-item.is-focus {
-  border-color: var(--primary);
-  box-shadow: var(--glow), 0 26px 56px rgba(0, 0, 0, .45);
-}
-#memori .memory-grid.mp-cf .memory-item.is-focus .memory-overlay { opacity: 1; }
-
-#sosial .social-grid.mp-cf .social-card {
-  flex: 0 0 var(--cf-w);
-  width: var(--cf-w);
-  min-width: 0;
-  aspect-ratio: 1 / 1.05;
-  margin: 0 calc(var(--cf-w) * -.2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.2rem;
-  scroll-snap-align: center;
-  transform: rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) !important;
-  opacity: var(--op, 1) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
-  transition: border-color .4s ease, box-shadow .4s ease;
-}
-#sosial .social-grid.mp-cf .social-card i {
-  font-size: calc(var(--cf-w) * .2);
-  margin-bottom: .7rem;
-}
-#sosial .social-grid.mp-cf .social-card span { font-size: .95rem; }
-#sosial .social-grid.mp-cf .social-card.is-focus {
-  border-color: var(--primary);
-  box-shadow: var(--glow), 0 26px 56px rgba(0, 0, 0, .4);
-}
-</style>
-<script id="mp-coverflow">
-(() => {
+<script id="slavvtech-music-playlist">
+// ---- Cover-flow engine: shared by the music playlist, Pictures and Social media ----
+const MPCoverflow = (() => {
   // Shared cover-flow behaviour for horizontally scrolling rows.
   // Scrolling stays native. Each card is turned and faded by its distance from the centre.
   const PITCH = 0.6; // centre-to-centre distance as a share of card width (cards overlap)
@@ -2199,22 +2199,24 @@ if (canHover && !reduceMotion) {
     return { update, scrollToIndex, nearest, focusIndex: () => focus };
   }
 
-  window.MPCoverflow = { attach };
-
-  // Pictures and social media use the same look, without drag or play actions of their own.
-  attach(document.querySelector('#memori .memory-grid'), '.memory-item');
-  attach(document.querySelector('#sosial .social-grid'), '.social-card');
+  return { attach };
 })();
-</script>
 
-<script id="slavvtech-music-playlist">
+// Pictures and social media use the same look, without drag or play actions of their own.
+MPCoverflow.attach(document.querySelector('#memori .memory-grid'), '.memory-item');
+MPCoverflow.attach(document.querySelector('#sosial .social-grid'), '.social-card');
+
 (() => {
   // Add one object per track. Paths are relative to index.html.
   const playlist = [
     { title: 'Panasea', artist: 'rumahsakit', src: 'assets/music/song-1.mp3', cover: 'assets/music/covers/song-1.jpg' },
-    { title: 'Merrcy Christmas, Please Don't Call', artist: 'Bleachers', src: 'assets/music/song-2.mp3', cover: 'assets/music/covers/song-2.jpg' },
+    { title: 'Merry Christmas Please Dont Call', artist: 'Bleachers', src: 'assets/music/song-2.mp3', cover: 'assets/music/covers/song-2.jpg' },
+    { title: 'Terbuang Dalam Waktu', artist: 'barasuara', src: 'assets/music/song-3.mp3', cover: 'assets/music/covers/song-3.jpg' },
     { title: 'Lalu Biru', artist: 'Eleanor Whisper', src: 'assets/music/song-4.mp3', cover: 'assets/music/covers/song-4.jpg' },
-    { title: 'Terbuang Dalam Waktu', artist: 'barasuara', src: 'assets/music/song-3.mp3', cover: 'assets/music/covers/song-3.jpg' }
+    { title: 'Song Title 5', artist: 'Artist Name', src: 'assets/music/song-5.mp3', cover: 'assets/music/covers/song-5.jpg' },
+    { title: 'Song Title 6', artist: 'Artist Name', src: 'assets/music/song-6.mp3', cover: 'assets/music/covers/song-6.jpg' },
+    { title: 'Song Title 7', artist: 'Artist Name', src: 'assets/music/song-7.mp3', cover: 'assets/music/covers/song-7.jpg' },
+    { title: 'Song Title 8', artist: 'Artist Name', src: 'assets/music/song-8.mp3', cover: 'assets/music/covers/song-8.jpg' }
   ];
 
   const $ = id => document.getElementById(id);
@@ -2222,7 +2224,7 @@ if (canHover && !reduceMotion) {
   const list = $('music-track-list');
   const seek = $('music-seek');
   const musicLayout = document.querySelector('#music .music-layout');
-  if (!audio || !list || !window.MPCoverflow) return;
+  if (!audio || !list) return;
 
   let current = -1, shuffle = false, repeat = false;
 
@@ -2231,7 +2233,7 @@ if (canHover && !reduceMotion) {
   const setProgress = percent => seek.style.setProperty('--p', `${percent}%`);
 
   // Scroll, drag, swipe or arrow keys browse the cards. Tapping a card plays it.
-  const carousel = window.MPCoverflow.attach(list, '.music-track', {
+  const carousel = MPCoverflow.attach(list, '.music-track', {
     drag: true,
     keys: true,
     onPick: el => {
