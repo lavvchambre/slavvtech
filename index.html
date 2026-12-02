@@ -1387,7 +1387,63 @@
   box-shadow: var(--glow), 0 26px 56px rgba(0, 0, 0, .4);
 }
 </style>
-\n</head>
+\n
+
+<style id="panel-sidebar">
+/* ===== SIDEBAR PANEL KACA (mengikuti foto referensi ke-2) ===== */
+html:root body aside.sidebar{
+  top:96px!important;bottom:auto!important;left:18px!important;right:auto!important;width:var(--sidebar-width)!important;
+  max-height:calc(100vh - 114px);padding:0!important;display:flex!important;flex-direction:column!important;border-radius:22px!important;overflow:hidden;
+}
+.win-bar{display:flex;gap:8px;align-items:center;height:44px;padding:0 18px;border-bottom:2px solid rgba(255,255,255,.55);flex:none}
+[data-theme="light"] .win-bar{border-bottom-color:rgba(255,255,255,.95)}
+.win-dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;display:block}
+.win-dot.red{background:#ff5f57;cursor:pointer}.win-dot.yellow{background:#febc2e}.win-dot.green{background:#28c840}
+.win-dot.red:hover{filter:brightness(1.15);box-shadow:0 0 8px rgba(255,95,87,.7)}
+.sb-scroll{overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;position:relative;z-index:2}
+.sb-profile{display:flex;align-items:center;gap:14px;padding:0 4px 16px}
+.sb-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.4);background:#333}
+.sb-profile strong{display:block;font-size:1.08rem;font-weight:600;color:var(--text);line-height:1.2}
+.sb-profile span{display:block;margin-top:3px;font-size:.78rem;color:var(--text-muted)}
+.sb-rule{height:1px;background:rgba(255,255,255,.22);margin:2px 4px 14px}
+[data-theme="light"] .sb-rule{background:rgba(40,56,76,.18)}
+.sidebar-search-wrap{padding:0 4px!important;margin:0 0 8px!important;border:0!important}
+.sb-menu-label{display:block;margin:0 0 10px 6px;font-size:.92rem;font-weight:500;letter-spacing:.5px;color:var(--text)}
+.sidebar-search{padding:9px 13px!important;font-size:.8rem;border-radius:12px!important}
+.sidebar-search-empty{padding:6px 4px 0}
+.sb-scroll .side-nav{padding:0!important;overflow:visible!important;gap:4px!important;display:grid}
+.sb-scroll .side-link{min-height:46px;padding:0 12px;gap:14px;border-radius:12px;width:100%;font:inherit;font-size:.95rem;font-weight:500;text-align:left;cursor:pointer;background:transparent;border:1px solid transparent}
+.sb-scroll .side-link:hover{transform:none}
+.sb-scroll .side-link.active{
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;
+  border:1px solid rgba(255,255,255,.5)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25)!important;
+}
+[data-theme="light"] .sb-scroll .side-link.active{background:rgba(255,255,255,.75)!important;border-color:rgba(255,255,255,1)!important}
+.sb-scroll .side-icon{width:24px;height:24px;background:none!important;box-shadow:none!important;color:var(--text)!important;-webkit-text-fill-color:currentColor!important;border-radius:0}
+.sb-scroll .side-icon i{font-size:1.05rem}
+.sb-scroll .side-arrow{display:none}
+.side-nav .side-link::after{display:none!important}
+.side-badge{color:#111!important;-webkit-text-fill-color:#111!important;margin-left:auto;min-width:24px;height:24px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:#fff;color:#111;font-size:.78rem;font-weight:700}
+.side-badge[hidden]{display:none}
+/* kartu pengumuman */
+.sb-notice{display:flex;align-items:stretch;height:92px;margin:0 0 14px;border-radius:12px;overflow:hidden;text-decoration:none;background:#f1f2f5;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .3s}
+.sb-notice:hover{transform:translateY(-2px)}
+.sb-notice-copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 12px;color:#111}
+.sb-notice-copy b{font-size:1.15rem;letter-spacing:.5px;line-height:1.1}
+.sb-notice-copy small{font-size:.58rem;letter-spacing:.8px;color:#555;margin-top:5px;text-transform:uppercase}
+.sb-notice-art{width:44%;background:radial-gradient(circle at 60% 40%,#fff 0,transparent 22%),conic-gradient(from 210deg at 60% 55%,#6f8bb0,#cfe3f5,#8aa6c9,#e8f1fa,#6f8bb0);clip-path:ellipse(100% 100% at 100% 50%);order:2}
+/* tombol ubah warna */
+.sb-color{display:flex;align-items:center}
+.sb-switch{margin-left:auto;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);position:relative;flex:none;transition:background .3s}
+.sb-switch i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+[data-theme="light"] .sb-switch i{transform:translateX(16px);background:#243247}
+[data-theme="light"] .sb-switch{background:rgba(36,50,71,.15)}
+.sb-color:active .sb-switch i{width:20px}
+@media (max-height:760px){.sb-notice,.sb-notice+.sb-rule{display:none}.sb-scroll{padding-top:14px}}
+@media (max-width:900px){html:root body aside.sidebar{top:80px!important;left:10px!important;max-height:calc(100vh - 92px)}}
+</style>
+</head>
 <body>
 <div class="bg-effects">
 <div class="grid-bg"></div>
@@ -1411,37 +1467,52 @@
 <!-- Liquid glass sidebar -->
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <aside aria-label="Main navigation" class="sidebar glass-panel" id="sidebar">
-<button aria-label="Close sidebar" class="sidebar-close" id="sidebar-close" title="Close sidebar" type="button"><i class="fas fa-xmark"></i></button>
-<div class="sidebar-search-wrap">
-<label class="sidebar-search-label" for="sidebar-search"><i class="fas fa-magnifying-glass"></i> SEARCH</label>
-<input autocomplete="off" class="sidebar-search" id="sidebar-search" placeholder="Search menu..." type="search"/>
-<p class="sidebar-search-empty" hidden="" id="sidebar-search-empty">No menu found.</p>
+<div class="win-bar">
+<button aria-label="Tutup sidebar" class="win-dot red" id="sidebar-close" title="Tutup" type="button"></button>
+<span class="win-dot yellow" aria-hidden="true"></span><span class="win-dot green" aria-hidden="true"></span>
 </div>
-<div class="sidebar-heading">
-<span class="sidebar-kicker">NAVIGATION</span>
-<span class="sidebar-caption">Browse pages</span>
+<div class="sb-scroll">
+<div class="sb-profile">
+<img alt="Profil" class="sb-avatar" src="https://cdn.phototourl.com/member/2026-11-08-874797b0-9182-443a-8306-691aedd7abf4.jpg"/>
+<div><strong>SlavvTech.Id</strong><span>Personal Space</span></div>
+</div>
+<div class="sb-rule"></div>
+<div class="sidebar-search-wrap">
+<span class="sb-menu-label">MENU</span>
+<input autocomplete="off" class="sidebar-search" id="sidebar-search" placeholder="Cari menu..." type="search" aria-label="Cari menu"/>
+<p class="sidebar-search-empty" hidden="" id="sidebar-search-empty">Menu tidak ditemukan.</p>
 </div>
 <nav aria-label="Menu utama" class="side-nav">
 <a class="side-link active" data-section="beranda" href="#beranda">
-<span class="side-icon"><i class="fas fa-house"></i></span><span>Home</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-house"></i></span><span class="side-label">Home</span><span class="side-badge" data-badge="beranda" hidden></span>
 </a>
 <a class="side-link" data-section="biodata" href="#biodata">
-<span class="side-icon"><i class="fas fa-user"></i></span><span>About</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-user"></i></span><span class="side-label">About</span><span class="side-badge" data-badge="biodata" hidden></span>
 </a>
 <a class="side-link" data-section="memori" href="#memori">
-<span class="side-icon"><i class="fas fa-images"></i></span><span>Picture</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-images"></i></span><span class="side-label">Picture</span><span class="side-badge" data-badge="memori" hidden></span>
 </a>
 <a class="side-link" data-section="sosial" href="#sosial">
-<span class="side-icon"><i class="fas fa-share-nodes"></i></span><span>Social Media</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-share-nodes"></i></span><span class="side-label">Social Media</span><span class="side-badge" data-badge="sosial" hidden></span>
 </a>
 <a class="side-link" data-section="drive" href="#drive">
-<span class="side-icon"><i class="fas fa-cloud"></i></span><span>Cloud</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-cloud"></i></span><span class="side-label">Cloud</span><span class="side-badge" data-badge="drive" hidden></span>
 </a>
 <a class="side-link" data-section="music" href="#music">
-<span class="side-icon"><i class="fas fa-music"></i></span><span>Music Playlist</span><i class="fas fa-arrow-right side-arrow"></i>
+<span class="side-icon"><i class="fas fa-music"></i></span><span class="side-label">Music Playlist</span><span class="side-badge" data-badge="music" hidden></span>
 </a>
 </nav>
-<div class="sidebar-bottom"><span class="status-dot"></span><span>ONLINE</span></div>
+<div class="sb-rule"></div>
+<a class="sb-notice" href="#beranda" aria-label="Ke beranda">
+<span class="sb-notice-art"></span>
+<span class="sb-notice-copy"><b>NOTICE</b><small>Welcome to SlavvTech.Id</small></span>
+</a>
+<div class="sb-rule"></div>
+<button aria-label="Ubah warna tema" class="side-link sb-color" id="sb-color" type="button">
+<span class="side-icon"><i class="fas fa-palette"></i></span><span class="side-label">Ubah Warna</span>
+<span class="sb-switch" aria-hidden="true"><i></i></span>
+</button>
+</div>
 </aside>
 <div class="page-progress" id="page-progress"><span></span></div>
 <!-- BERANDA -->
@@ -1487,46 +1558,46 @@
 <!-- MEMORI -->
 <section aria-hidden="true" class="page-section" id="memori">
 <h2 class="section-title fade-up">Pic<span>tures</span></h2>
-<div class="memory-grid">
+<div class="memory-grid" data-lenis-prevent>
 <!-- Ganti link photo1.html dst sesuai file yang kamu buat -->
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-34368c64-d49f-4aa0-afe1-6a2a89f1bd01.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-34368c64-d49f-4aa0-afe1-6a2a89f1bd01.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #1</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-02213d99-6ae3-4e97-b893-d1113f565792.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-02213d99-6ae3-4e97-b893-d1113f565792.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #2</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-4f073a7d-88ea-4424-b0d8-5044db596b44.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-4f073a7d-88ea-4424-b0d8-5044db596b44.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #3</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-a65610dc-1df4-4047-b067-85991628ae89.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-a65610dc-1df4-4047-b067-85991628ae89.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #4</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-9da06c70-011c-48d3-bba3-edeb42560646.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-9da06c70-011c-48d3-bba3-edeb42560646.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #5</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-d05f29c5-3427-4060-bb2e-3fb0a5849a65.webp"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-10-29-d05f29c5-3427-4060-bb2e-3fb0a5849a65.webp"/>
 <div class="memory-overlay"><span>Keysa Face #6</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-7a5532d2-de33-4f02-ae4a-02c6822d44e3.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-7a5532d2-de33-4f02-ae4a-02c6822d44e3.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #7</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-06382a69-1c11-4094-a6c0-06ee2da3606b.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-06382a69-1c11-4094-a6c0-06ee2da3606b.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #8</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-4ff5a719-5405-48c9-8b8b-4c6906f87fc6.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-4ff5a719-5405-48c9-8b8b-4c6906f87fc6.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #9</span></div>
 </div>
 <div class="memory-item">
-<img alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-e63c9794-9ad2-4f57-92cd-9d453408a148.jpg"/>
+<img decoding="async" alt="Keysa Cantik" src="https://cdn.phototourl.com/member/2026-11-08-e63c9794-9ad2-4f57-92cd-9d453408a148.jpg"/>
 <div class="memory-overlay"><span>Keysa Face #9</span></div>
 </div>
 </div>
@@ -1534,16 +1605,16 @@
 <!-- SOSIAL MEDIA -->
 <section aria-hidden="true" class="page-section" id="sosial">
 <h2 class="section-title fade-up">Sosial <span>Media</span></h2>
-<div class="social-grid">
+<div class="social-grid" data-lenis-prevent>
 <a class="social-card wa" href="https://wa.me/6281319437700" target="_blank">
 <i class="fab fa-whatsapp"></i>
 <span>WhatsApp</span>
 </a>
-<a class="social-card tt" href="https://www.tiktok.com/@lavvvkeysh4_" target="_blank">
+<a class="social-card tt" href="https://www.tiktok.com/@keshaa4teyzu" target="_blank">
 <i class="fab fa-tiktok"></i>
 <span>TikTok</span>
 </a>
-<a class="social-card ig" href="https://www.instagram.com/lavvtkashi_?psln=cmlraTU0NjM2em5h/" target="_blank">
+<a class="social-card ig" href="https://www.instagram.com/dr4veagain_?evlk=cmlraTU0NjM2em5h" target="_blank">
 <i class="fab fa-instagram"></i>
 <span>Instagram</span>
 </a>
@@ -1580,7 +1651,7 @@
   <p class="section-sub fade-up">Your soundtrack, in one place.</p>
   <div class="music-layout">
     <div class="music-list-panel">
-      <div id="music-track-list" class="music-track-list" aria-live="polite"></div>
+      <div id="music-track-list" class="music-track-list" aria-live="polite" data-lenis-prevent></div>
     </div>
     <div class="music-player">
       <div class="music-now">
@@ -1671,9 +1742,6 @@
     });
     document.getElementById('sidebar-close').addEventListener('click', closeSidebar);
     backdrop.addEventListener('click', closeSidebar);
-    links.forEach(link => link.addEventListener('click', () => {
-      if (window.innerWidth <= 900) closeSidebar();
-    }));
     if (window.innerWidth <= 900) closeSidebar();
 
     function updateActive(index) {
@@ -1690,6 +1758,13 @@
     }
 
     function smoothScrollTo(targetY, duration = 650) {
+      if (window.slavvtechLenis) {
+        window.slavvtechLenis.scrollTo(targetY, {
+          duration: Math.max(0.8, duration / 1000 + 0.3),
+          easing: t => (t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2)
+        });
+        return;
+      }
       if (scrollFrame) cancelAnimationFrame(scrollFrame);
       const startY = window.scrollY;
       const distance = targetY - startY;
@@ -1781,6 +1856,49 @@
         empty.hidden = shown !== 0;
       });
     })();
+    // Horizontal rails (Pictures, Social Media, Music). A vertical wheel moves the row one card
+    // at a time while the page stays still. At either end of the row the page scrolls on,
+    // so the visitor is never stuck. Lenis ignores these rails (data-lenis-prevent).
+    function railWheel(rail, align = 'start') {
+      const maxScroll = () => rail.scrollWidth - rail.clientWidth;
+      const positionOf = (el) => {
+        const left = el.offsetLeft;
+        return align === 'center' ? left + el.offsetWidth / 2 - rail.clientWidth / 2 : left;
+      };
+      let busy = false;
+      let unlock = 0;
+      rail.addEventListener('wheel', (event) => {
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return; // sideways trackpad swipe stays native
+        const dir = Math.sign(event.deltaY);
+        const here = rail.scrollLeft;
+        const cards = Array.from(rail.children).filter(el => el.offsetWidth);
+        const positions = cards.map(positionOf);
+        const next = dir > 0
+          ? positions.find(p => p > here + 2)
+          : [...positions].reverse().find(p => p < here - 2);
+        const target = Math.max(0, Math.min(maxScroll(), next ?? (dir > 0 ? maxScroll() : 0)));
+
+        if (Math.abs(target - here) < 2) {
+          // The row cannot move that way: hand the wheel to the page, smoothed by Lenis.
+          const lenis = window.slavvtechLenis;
+          if (!lenis) return;
+          event.preventDefault();
+          const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
+          const limit = document.documentElement.scrollHeight - window.innerHeight;
+          const to = Math.max(0, Math.min(limit, (lenis.targetScroll ?? window.scrollY) + event.deltaY * unit));
+          lenis.scrollTo(to, { duration: 0.6 });
+          return;
+        }
+
+        event.preventDefault();
+        if (busy) return; // one card per step; ignore the rest of a fast trackpad flick
+        busy = true;
+        clearTimeout(unlock);
+        unlock = setTimeout(() => { busy = false; }, 520);
+        rail.scrollTo({ left: target, behavior: 'smooth' });
+      }, { passive: false });
+    }
+
     // Pictures carousel: drag with mouse on desktop; swipe naturally on touch screens.
     (() => {
       const rail = document.querySelector('#memori .memory-grid');
@@ -1823,13 +1941,7 @@
         }
       }, true);
 
-      // Convert vertical mouse-wheel movement into horizontal carousel movement.
-      rail.addEventListener('wheel', (event) => {
-        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-          rail.scrollLeft += event.deltaY;
-          event.preventDefault();
-        }
-      }, { passive: false });
+      railWheel(rail, 'center'); // cover-flow cards snap to their centre
     })();
 
     // Reveal visible content.
@@ -1926,11 +2038,7 @@
   rail.addEventListener('click', event => {
     if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
   }, true);
-  rail.addEventListener('wheel', event => {
-    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      rail.scrollLeft += event.deltaY; event.preventDefault();
-    }
-  }, { passive: false });
+  railWheel(rail, 'center'); // cover-flow cards snap to their centre
 })();
 </script>
 <!-- Smooth motion stack: GSAP + ScrollTrigger + Motion + Lenis -->
@@ -1952,7 +2060,9 @@
         syncTouch: false,
         wheelMultiplier: 0.9,
         touchMultiplier: 1.05,
-        lerp: 0.085
+        // Time-based glide with a long, soft finish: even feel on 60Hz and 120Hz screens.
+        duration: 1.1,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t))
       });
       window.slavvtechLenis = lenis;
       if (hasGSAP) {
@@ -2030,7 +2140,7 @@ import { animate } from 'https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm';
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (canHover && !reduceMotion) {
-  document.querySelectorAll('.social-card, .bio-card, .memory-item, .btn, .side-link').forEach((item) => {
+  document.querySelectorAll('.social-card, .bio-card, .memory-item, .btn').forEach((item) => {
     let controls;
     item.addEventListener('pointerenter', () => {
       controls?.stop?.();
@@ -2062,6 +2172,17 @@ const MPCoverflow = (() => {
     const middle = () => stage.scrollLeft + stage.clientWidth / 2;
     let focus = -1, frame = 0, lastWidth = stage.clientWidth;
 
+    // Card positions are measured only when the row's width changes. Reading layout inside the
+    // per-frame loop forced the browser to recalculate styles for every card on every scroll frame.
+    let centres = [], pitchPx = 1, measuredWidth = -1, cache = [];
+    function measure() {
+      const list = items();
+      centres = list.map(centreOf);
+      pitchPx = (list[0] && list[0].offsetWidth * PITCH) || 1;
+      measuredWidth = stage.clientWidth;
+      cache = list.map(() => ({ ry: '', sc: '', op: '', z: '' }));
+    }
+
     function nearest() {
       let best = 0, bestGap = Infinity;
       items().forEach((el, i) => {
@@ -2075,11 +2196,13 @@ const MPCoverflow = (() => {
       frame = 0;
       const list = items();
       if (!list.length) return;
-      const pitch = (list[0].offsetWidth * PITCH) || 1;
+      if (measuredWidth !== stage.clientWidth || centres.length !== list.length) measure();
+      const pitch = pitchPx;
       const mid = middle();
       let best = 0, bestDistance = Infinity;
-      list.forEach((el, i) => {
-        const d = (centreOf(el) - mid) / pitch;
+      for (let i = 0; i < list.length; i++) {
+        const el = list[i];
+        const d = (centres[i] - mid) / pitch;
         const ad = Math.abs(d);
         const near = Math.min(ad, 1);
         const far = Math.min(Math.max(ad - 1, 0), 1);
@@ -2087,12 +2210,17 @@ const MPCoverflow = (() => {
         const scale = 1.05 - 0.19 * near - 0.05 * far;
         // Far cards stay faintly visible instead of disappearing, so every card can be reached by scrolling.
         const opacity = Math.max(0.35, 1 - 0.2 * near - 0.35 * far);
-        el.style.setProperty('--ry', `${turn.toFixed(2)}deg`);
-        el.style.setProperty('--sc', scale.toFixed(3));
-        el.style.setProperty('--op', opacity.toFixed(3));
-        el.style.zIndex = String(100 - Math.round(ad * 10));
+        const ry = `${turn.toFixed(2)}deg`;
+        const sc = scale.toFixed(3);
+        const op = opacity.toFixed(3);
+        const z = String(100 - Math.round(ad * 10));
+        const c = cache[i];
+        if (c.ry !== ry) { el.style.setProperty('--ry', ry); c.ry = ry; }
+        if (c.sc !== sc) { el.style.setProperty('--sc', sc); c.sc = sc; }
+        if (c.op !== op) { el.style.setProperty('--op', op); c.op = op; }
+        if (c.z !== z) { el.style.zIndex = z; c.z = z; }
         if (ad < bestDistance) { bestDistance = ad; best = i; }
-      });
+      }
       if (best !== focus) {
         focus = best;
         list.forEach((el, i) => el.classList.toggle('is-focus', i === focus));
@@ -2110,7 +2238,23 @@ const MPCoverflow = (() => {
     stage.addEventListener('dragstart', event => event.preventDefault());
 
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    stage.addEventListener('scroll', schedule, { passive: true });
+    // Scroll events can arrive a little late on phones, so the turn of the cards lagged behind the
+    // finger. While the row moves (finger, momentum or wheel), the cards are recalculated on every
+    // animation frame, read straight from scrollLeft, and the loop stops once the row is still.
+    let live = false, still = 0, lastLeft = NaN;
+    function liveFrame() {
+      const left = stage.scrollLeft;
+      if (left !== lastLeft) { lastLeft = left; still = 0; update(); }
+      else still++;
+      if (still < 12) requestAnimationFrame(liveFrame); else live = false;
+    }
+    function startLive() {
+      if (live) return;
+      live = true; still = 0; lastLeft = NaN;
+      requestAnimationFrame(liveFrame);
+    }
+    stage.addEventListener('scroll', startLive, { passive: true });
+    stage.addEventListener('touchstart', startLive, { passive: true });
     window.addEventListener('resize', schedule);
     // A hidden section has width 0. When it appears, re-centre the focused card.
     new ResizeObserver(() => {
@@ -2150,13 +2294,7 @@ const MPCoverflow = (() => {
       stage.addEventListener('click', event => {
         if (moved) { event.preventDefault(); event.stopPropagation(); }
       }, true);
-      // Vertical mouse wheel moves the row sideways, as in the other sections.
-      stage.addEventListener('wheel', event => {
-        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-          stage.scrollLeft += event.deltaY;
-          event.preventDefault();
-        }
-      }, { passive: false });
+      railWheel(stage, 'center');
     }
 
     // After a mouse or touch drag, settle on the nearest card. Clicks are left alone.
@@ -2347,5 +2485,122 @@ MPCoverflow.attach(document.querySelector('#sosial .social-grid'), '.social-card
   render();
 })();
 </script>
-\n</body>
+\n<style id="liquid-glass-photo-match">
+  /* ===== LIQUID GLASS (photo match) =====
+     Smoky, translucent glass body with strong background blur, a bright
+     catch-light along the top edge, a rim that fades across the surface,
+     and a soft diagonal sheen. */
+  :root {
+    --lg-fill: rgba(26, 30, 38, .36);
+    --lg-sheen: linear-gradient(135deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.035) 28%, rgba(255,255,255,0) 54%, rgba(255,255,255,.06) 100%);
+    --lg-rim-hi: rgba(255,255,255,.5);
+    --lg-rim-lo: rgba(255,255,255,.05);
+    --lg-inner: rgba(0,0,0,.55);
+    --lg-shadow: 0 30px 70px -20px rgba(0,0,0,.75), 0 8px 20px rgba(0,0,0,.35);
+    --glass-bg: var(--lg-fill);
+    --glass-edge: rgba(255,255,255,.14);
+    --glass-highlight: rgba(255,255,255,.16);
+  }
+  [data-theme="light"] {
+    --lg-fill: rgba(255, 255, 255, .34);
+    --lg-sheen: linear-gradient(135deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.2) 30%, rgba(255,255,255,0) 56%, rgba(255,255,255,.35) 100%);
+    --lg-rim-hi: rgba(255,255,255,.95);
+    --lg-rim-lo: rgba(255,255,255,.2);
+    --lg-inner: rgba(70, 90, 112, .08);
+    --lg-shadow: 0 24px 60px -18px rgba(40,56,76,.28), 0 6px 16px rgba(40,56,76,.12);
+    --glass-bg: var(--lg-fill);
+    --glass-edge: rgba(255,255,255,.7);
+    --glass-highlight: rgba(255,255,255,.8);
+  }
+
+  /* Glass surfaces */
+  :root .topbar, :root .sidebar, :root .page-section, :root .bio-card,
+  :root .social-card, :root .drive-panel, :root .feature-panel {
+    background-color: var(--lg-fill) !important;
+    background-image: var(--lg-sheen) !important;
+    border-color: transparent !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+    backdrop-filter: blur(28px) saturate(150%) !important;
+    box-shadow:
+      inset 0 1px 1px var(--lg-rim-hi),
+      inset 0 -24px 36px -26px var(--lg-inner),
+      inset 0 0 30px rgba(255,255,255,.03),
+      var(--lg-shadow) !important;
+  }
+  :root .bio-card, :root .social-card, :root .drive-panel, :root .feature-panel {
+    position: relative;
+  }
+
+  /* Gradient rim that catches light and fades across the surface */
+  :root .topbar::after, :root .sidebar::after, :root .page-section::after,
+  :root .bio-card::after, :root .social-card::after,
+  :root .drive-panel::after, :root .feature-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--lg-rim-hi) 0%, var(--lg-rim-lo) 30%, var(--lg-rim-lo) 65%, var(--lg-rim-hi) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Give the glass something to refract: more visible, softer blobs behind it */
+  :root .bg-effects .orb {
+    opacity: .28 !important;
+    background: #7d8896 !important;
+    filter: blur(70px) !important;
+  }
+  [data-theme="light"] .bg-effects .orb {
+    opacity: .22 !important;
+    background: #9fb5c9 !important;
+  }
+
+  /* Pictures: each card gets its own GPU layer, so the cover-flow turn and fade stay smooth. */
+  #memori .memory-grid.mp-cf .memory-item {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  /* Performance: only the large glass panels blur what is behind them. Cards and small
+     controls keep their tint, which keeps scrolling smooth. */
+  :root .page-section {
+    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+  }
+  :root .bio-card, :root .social-card, :root .memory-item, :root .drive-panel,
+  :root .feature-panel, :root .btn, :root .theme-btn, :root .side-icon, :root .hamburger {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+</style>
+
+
+<script id="panel-sidebar-js">
+(() => {
+  const root = document.documentElement;
+  const colorBtn = document.getElementById('sb-color');
+  const themeBtn = document.getElementById('theme-toggle');
+  if (colorBtn && themeBtn) {
+    colorBtn.addEventListener('click', () => themeBtn.click());
+    colorBtn.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+    new MutationObserver(() => colorBtn.setAttribute('aria-pressed', String(root.dataset.theme === 'light')))
+      .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  // Tutup panel setelah memilih menu pada layar kecil.
+  document.querySelectorAll('.sb-scroll .side-nav .side-link, .sb-notice').forEach(el =>
+    el.addEventListener('click', () => closeSidebar()));
+  // Lencana jumlah isi halaman.
+  const count = (sel) => document.querySelectorAll(sel).length;
+  const badges = { memori: count('#memori .memory-item'), sosial: count('#sosial .social-card') };
+  Object.entries(badges).forEach(([k, n]) => {
+    const el = document.querySelector(`[data-badge="${k}"]`);
+    if (el && n > 0) { el.textContent = n; el.hidden = false; }
+  });
+})();
+</script>
+</body>
 </html>
