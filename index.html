@@ -2196,13 +2196,15 @@ const MPCoverflow = (() => {
       frame = 0;
       const list = items();
       if (!list.length) return;
-      if (measuredWidth !== stage.clientWidth || centres.length !== list.length) measure();
-      const pitch = pitchPx;
+      if (cache.length !== list.length) cache = list.map(() => ({ ry: '', sc: '', op: '', z: '' }));
+      // Read every position first, fresh each frame (no stale cache), then write styles.
+      const live = list.map(centreOf);
+      const pitch = (list[0].offsetWidth * PITCH) || 1;
       const mid = middle();
       let best = 0, bestDistance = Infinity;
       for (let i = 0; i < list.length; i++) {
         const el = list[i];
-        const d = (centres[i] - mid) / pitch;
+        const d = (live[i] - mid) / pitch;
         const ad = Math.abs(d);
         const near = Math.min(ad, 1);
         const far = Math.min(Math.max(ad - 1, 0), 1);
@@ -2253,6 +2255,22 @@ const MPCoverflow = (() => {
       live = true; still = 0; lastLeft = NaN;
       requestAnimationFrame(liveFrame);
     }
+    // Safety net: once scrolling has stopped and no finger is down, never rest between two cards.
+    let idle = 0, touching = false;
+    const settle = () => {
+      if (touching || stage.classList.contains('is-dragging') || !stage.clientWidth) return;
+      const list = items(); if (!list.length) return;
+      const target = centreOf(list[nearest()]) - stage.clientWidth / 2;
+      if (Math.abs(target - stage.scrollLeft) > 2) stage.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+      schedule();
+    };
+    const armIdle = () => { clearTimeout(idle); idle = setTimeout(settle, 220); };
+    stage.addEventListener('touchstart', () => { touching = true; clearTimeout(idle); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(e => stage.addEventListener(e, () => { touching = false; armIdle(); }, { passive: true }));
+    stage.addEventListener('scroll', armIdle, { passive: true });
+    ['load', 'pageshow', 'orientationchange'].forEach(e => window.addEventListener(e, () => { schedule(); armIdle(); }));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { schedule(); armIdle(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { schedule(); armIdle(); });
     stage.addEventListener('scroll', startLive, { passive: true });
     stage.addEventListener('touchstart', startLive, { passive: true });
     window.addEventListener('resize', schedule);
@@ -2299,7 +2317,7 @@ const MPCoverflow = (() => {
 
     // After a mouse or touch drag, settle on the nearest card. Clicks are left alone.
     let press = null;
-    stage.addEventListener('pointerdown', event => { press = event.clientX; });
+    stage.addEventListener('pointerdown', event => { press = event.pointerType === 'mouse' ? event.clientX : null; });
     window.addEventListener('pointerup', event => {
       if (press === null) return;
       const moved = Math.abs(event.clientX - press) > 6;
