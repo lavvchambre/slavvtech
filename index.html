@@ -3670,9 +3670,9 @@ html[data-theme="dark"] #sidebar .sb-switch i{ background:#111; transform:transl
 <script>
 // ===== RATING & KOMENTAR: tersimpan di Supabase, jadi terlihat oleh semua pengunjung =====
 (() => {
-  // Anon public key: Supabase > Project Settings > API > anon public (bukan service_role)
+  // Publishable key (sb_publishable_...) atau anon public key. Jangan pakai service_role / sb_secret.
   const SUPABASE_URL = 'https://nhcdnxiecvskkpkphght.supabase.co';
-  const SUPABASE_ANON_KEY = 'ISI_ANON_KEY_DI_SINI';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5oY2RueGllY3Zza2twa3BoZ2h0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NzY5NzMsImV4cCI6MjExMjA1Mjk3M30.qx0glAaqK9fCEKr6gqEG3E6QG4Eialw3uBhnTDEeI98';
   const TABLE = 'komentar';
   const LOCAL_KEY = 'drave_ulasan_v1'; // cadangan sementara jika Supabase belum diisi
   const LIVE = !!SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('ISI_');
@@ -3689,15 +3689,11 @@ html[data-theme="dark"] #sidebar .sb-switch i{ background:#111; transform:transl
 
   // ----- Akses data -----
   async function api(path, opts = {}) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-      ...opts,
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json',
-        ...(opts.headers || {})
-      }
-    });
+    // Publishable key (sb_publishable_...) cukup lewat header apikey.
+    // Anon key lama (format JWT, diawali eyJ) juga dikirim sebagai Bearer.
+    const headers = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) };
+    if (SUPABASE_ANON_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...opts, headers });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res;
   }
